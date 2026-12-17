@@ -19,10 +19,28 @@ export default function About() {
 
       <h2>Reference material — labelled</h2>
       <div className="callout orange">
-        <p><strong>Public claims, not verified.</strong> Playmakers (playmakersai.com, /book) was used only as a public reference point for what an AI-agency training program typically covers. The pages could not be fetched from this build environment (the host was blocked), so nothing here was checked against the live site.</p>
-        <p>What was used comes from your summary: Playmakers advertises training on finding clients, writing proposals, closing deals, implementing AI automations and running an agency, plus live expert calls. Public descriptions mention templates, technical tutorials and a first-client challenge.</p>
+        <p><strong>Public claims, not checked.</strong> Playmakers (playmakersai.com) is used only as a public reference for what an AI-agency training program usually covers. This build couldn&apos;t load the site (the host was blocked), so the notes below come from a screenshot of the landing page you shared in December 2026, plus your earlier summary.</p>
+        <p><strong>What the landing page claims (from the screenshot):</strong></p>
+        <ul>
+          <li>Promise: start your own AI implementation and automation agency, find clients, deliver results, and charge $500–$5K per month.</li>
+          <li>Curriculum headings: find and close high-value clients (spot businesses that need AI, write proposals, close at premium prices); deliver $500–$5K/month services (implementation frameworks); build and scale the agency (systems and processes from first client to full agency).</li>
+          <li>Support: 3–5 live expert calls per week.</li>
+          <li>Market claim: 400 million small businesses worldwide, all of which need AI solutions.</li>
+          <li>Sign-up is through a booked strategy call or an inquiry form. Prices aren&apos;t on the page.</li>
+          <li>It mentions LazyBooks, bookkeeping software built by the same team.</li>
+        </ul>
+        <p><strong>Still unconfirmed:</strong> templates, technical tutorials and a first-client challenge (from your summary) don&apos;t appear on that page. They may be inside the program. Nothing here was checked against the paid content, and nothing was taken from it.</p>
         <p>No Playmakers text, structure, branding or materials were copied. The curriculum, cases, rubrics and visual design here are original.</p>
       </div>
+
+      <h3>Where Fieldwork deliberately differs</h3>
+      <ul>
+        <li><strong>Not every business needs AI.</strong> Two sample cases are designed so the right answer is a simpler workflow, or no pilot at all. Weeks 1 and 3 test whether AI earns its place.</li>
+        <li><strong>Pilot first, retainer second.</strong> You sell a small, priced pilot with an acceptance test. A monthly fee comes up only in Week 4, and only when there&apos;s ongoing work to cover. You don&apos;t open with a $500–$5K/month retainer.</li>
+        <li><strong>Evidence over market size.</strong> Opportunities are sized from one business&apos;s own baseline and cost, not from how many small businesses exist.</li>
+        <li><strong>No live calls.</strong> Office hours and buyer role-play are self-paced stand-ins, with optional AI coaching. They don&apos;t replace a human expert.</li>
+        <li><strong>Not covered yet:</strong> growing from one client into an agency (hiring, delivery systems, pipeline). The four weeks end at one client&apos;s handoff and support decision.</li>
+      </ul>
 
       <h2>Design choices — labelled</h2>
       <ul>

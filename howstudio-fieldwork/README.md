@@ -64,7 +64,7 @@ npm run e2e        # in another: 41 browser checks (Playwright/Chromium), deskto
 
 - All state lives in localStorage under `howstudio-fieldwork:v1`. Back it up from **My work** or **Settings**, and restore or reset from **Settings**.
 - Sample cases use synthetic data. The distributor case is inspired by real-world sample-request work but uses fictional companies, people, and numbers.
-- The Playmakers reference (playmakersai.com) is treated as unverified public claims. See `/about`.
+- The Playmakers reference (playmakersai.com) is treated as public claims: a landing-page screenshot was reviewed, and the paid program was not. `/about` lists what was seen, what is still unconfirmed, and where Fieldwork deliberately differs.
 
 ## Moving to Supabase later
 
