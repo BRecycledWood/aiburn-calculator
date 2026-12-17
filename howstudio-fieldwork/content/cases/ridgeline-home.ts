@@ -1,0 +1,281 @@
+import type { BusinessCase } from "@/lib/types";
+
+// SAMPLE CASE — fictional business, synthetic data.
+export const ridgelineHome: BusinessCase = {
+  id: "ridgeline-home",
+  kind: "sample",
+  name: "Ridgeline Home Services",
+  industry: "Home services (HVAC and plumbing)",
+  pattern: "missed-follow-up",
+  tagline: "Quote requests pile up and go cold before anyone calls back.",
+  business:
+    "A 22-person HVAC and plumbing company serving a mid-size metro area. Eight field technicians, two estimators, one office manager, one part-time dispatcher. About $3.1M annual revenue.",
+  customers: "Homeowners needing replacements or repairs, plus a few small property managers.",
+  workflowToday:
+    "Quote requests arrive from a website form, phone calls, and a home-services marketplace. The form emails a shared inbox. The office manager copies each request into the field-service software, then texts an estimator. Estimators call back when they're between jobs. Nobody tracks whether a callback happened unless the customer calls again.",
+  observed: [
+    "In a two-week sample of the shared inbox, 19 of 61 web requests had no reply logged within 48 hours.",
+    "Requests that arrive after 3pm or on Friday wait the longest.",
+    "Estimators keep their own call lists on paper or in their phone notes.",
+  ],
+  unknowns: [
+    "How many quote requests actually turn into booked jobs, and does speed change that?",
+    "Does the owner know the 48-hour gap exists, or will this be news?",
+    "What can the field-service software already do (auto-replies, task assignment, reminders)?",
+    "Is the marketplace lead fee paid per lead regardless of outcome?",
+  ],
+  buyer: {
+    name: "Dana Ruiz",
+    role: "Owner / General Manager",
+    style: "Practical, skeptical of tech pitches, decides fast once she trusts the numbers.",
+    goals: ["Grow replacement installs without hiring another estimator", "Stop hearing 'nobody called me back' from customers"],
+    worries: ["Paying for software nobody uses", "Robotic messages that make the company feel cheap", "Her office manager feeling replaced"],
+  },
+  workflowOwner: "Marisol Chen, office manager (owns the inbox and handoff to estimators)",
+  workflowName: "quote request follow-up",
+  unit: "quote request",
+  volume: "about 130 quote requests a month (told: ~90 web, ~25 phone, ~15 marketplace)",
+  baseline:
+    "Median time to first human reply on web requests is about 22 hours (seen in a two-week sample); 31% get no reply within 48 hours.",
+  costOfProblem:
+    "~40 requests/month go 48h+ without a reply. If even 15% of those would have booked (guess, low confidence) at a $4,800 average replacement job (told, medium), that's 40 × 15% × $4,800 ≈ $28,800/month in revenue at risk, or about $7,200/month in gross margin at 25%.",
+  successMetric: "Share of quote requests that get a human reply within 4 business hours, and booked-job rate from web requests.",
+  tools: ["Field-service software (jobs, scheduling, customer records)", "Shared Gmail inbox", "Website form plugin", "Home-services marketplace account", "Business texting app"],
+  constraints: [
+    "Dana won't allow fully automated replies that pretend to be a person.",
+    "Marisol works 8:00–4:30; after-hours requests sit until morning.",
+    "Estimators are in the field and can't reliably check a dashboard.",
+    "Budget for new monthly software is under $150/month.",
+  ],
+  exceptions: [
+    "Emergency requests ('no heat', 'water everywhere') must go to dispatch immediately, not into the quote queue.",
+    "Duplicate requests: same customer submits the web form and also calls.",
+    "Commercial property managers want a different estimator and a different price sheet.",
+    "Requests outside the service area (about 8%) should get a polite referral, not a callback.",
+    "Spam form submissions (several per week).",
+  ],
+  workflowExamples: [
+    {
+      title: "Today: a Friday 4:10pm web request",
+      steps: [
+        "Homeowner submits the website form: 'AC blowing warm, 15 years old, want a replacement quote.'",
+        "Form emails the shared inbox. Marisol has left for the day.",
+        "Monday 8:20am Marisol copies it into the field-service software and texts estimator Ken.",
+        "Ken calls Tuesday at lunch. Homeowner already booked with a competitor on Saturday.",
+      ],
+    },
+    {
+      title: "Target: same request, after a pilot",
+      steps: [
+        "Form submission is checked against simple rules: emergency keywords route to dispatch; out-of-area zip codes get a referral email.",
+        "A clear, honest auto-acknowledgement goes out: 'Got it — an estimator will call you by Monday 10am. Urgent? Call this number.'",
+        "Request is created as a job lead in the field-service software, assigned to the on-rotation estimator, with a due-by time.",
+        "If no call is logged by the due time, Marisol and the estimator get a reminder text. Dana gets a weekly summary.",
+      ],
+    },
+  ],
+  records: {
+    title: "Synthetic quote requests (two-week sample)",
+    note: "Fictional data. Times are from the shared inbox; 'first reply' is the first logged human contact.",
+    columns: ["ID", "Received", "Source", "Request", "Zip", "First reply", "Outcome"],
+    rows: [
+      ["Q-1041", "Mon 9:12am", "Web", "Furnace replacement quote, 2-story house", "80214", "Mon 11:05am", "Booked $5,900"],
+      ["Q-1042", "Mon 3:48pm", "Web", "AC making noise, maybe replace?", "80226", "Wed 1:30pm", "Lost — went elsewhere"],
+      ["Q-1043", "Tue 7:55am", "Phone", "Water heater leaking a little", "80214", "Tue 7:55am", "Repair $420"],
+      ["Q-1044", "Tue 2:10pm", "Marketplace", "Mini-split for garage office", "80401", "Thu 9:00am", "No answer"],
+      ["Q-1045", "Wed 10:30am", "Web", "NO HEAT 2 kids in house", "80227", "Wed 10:41am (dispatch)", "Emergency repair"],
+      ["Q-1046", "Wed 4:45pm", "Web", "Replace AC + furnace together", "80123", "—", "No reply logged"],
+      ["Q-1047", "Thu 11:15am", "Web", "Duplicate of Q-1043 (same customer)", "80214", "—", "Duplicate"],
+      ["Q-1048", "Fri 4:10pm", "Web", "AC blowing warm, 15 yrs old, replacement", "80226", "Tue 12:20pm", "Lost — competitor Saturday"],
+      ["Q-1049", "Sat 9:02am", "Marketplace", "Tankless water heater install", "80033", "Mon 2:15pm", "Quoted, pending"],
+      ["Q-1050", "Mon 8:40am", "Web", "Property mgr: 6 units need AC tune-ups", "80202", "Mon 1:00pm", "Commercial — sent to Ray"],
+      ["Q-1051", "Mon 5:30pm", "Web", "cheap seo services for your website!!!", "—", "—", "Spam"],
+      ["Q-1052", "Tue 1:20pm", "Web", "Heat pump quote, saw your ad", "80504", "—", "Out of area (no reply)"],
+    ],
+  },
+  pricing: {
+    monthlyValue: "$7,000/month in protected gross margin (conservative)",
+    deliveryHours: "about 30 hours over 3 weeks (setup, rules, testing, training)",
+    toolCosts: "$40–$90/month (automation platform + texting); optional AI classification under $15/month at this volume",
+    supportBurden: "Low–medium: rule tweaks, new zip codes, estimator rotation changes; ~1–2 hours/month",
+    pilotPrice: "$3,500 fixed fee for a 4-week pilot",
+  },
+  aiFit:
+    "AI can earn its place classifying messy free-text requests (emergency vs. quote vs. commercial vs. spam) and drafting the estimator's call notes. Routing, acknowledgements, assignment, and reminders are plain rules.",
+  simplerFix:
+    "Turn on the field-service software's built-in web-lead capture and auto-acknowledgement, add a required 'zip code' and 'is this urgent?' field to the form, and set a daily 10am callback-list text to estimators. That alone may fix half the gap.",
+  assumptions: [
+    { text: "Faster first reply increases booked-job rate.", confidence: "medium" },
+    { text: "About 15% of unanswered requests would have booked.", confidence: "low" },
+    { text: "Average replacement job is about $4,800.", confidence: "medium" },
+    { text: "Estimators will respond to reminder texts.", confidence: "low" },
+  ],
+  scenarios: {
+    "spot-problem": {
+      situation: "Dana mentions three things over coffee: 'We should be on TikTok', 'Our trucks are getting old', and 'Customers keep telling Marisol nobody called them back about a quote.'",
+      question: "Which is the opportunity worth investigating?",
+      options: [
+        { id: "a", text: "Getting Ridgeline on TikTok.", feedback: "Marketing channel, not a workflow you can observe and fix in a few weeks." },
+        { id: "b", text: "Quote requests that don't get a callback.", feedback: "Right. It repeats every week, you can see it in the inbox, and Marisol is doing the cleanup — she's your owner." },
+        { id: "c", text: "Aging trucks.", feedback: "A capital expense problem. Not a workflow and not your lane." },
+      ],
+      answer: "b",
+      takeaway: "Pick the frustration that leaves a trail in the inbox.",
+    },
+    "size-cost": {
+      situation: "From the inbox sample: 19 of 61 web requests had no reply in 48 hours. Dana says average replacement job is about $4,800. You have no data on close rates.",
+      question: "What's the most credible cost statement?",
+      options: [
+        { id: "a", text: "'You're losing $91,000 a month' (every unanswered request × $4,800).", feedback: "Assumes every unanswered request would have booked. Dana will laugh, then stop listening." },
+        { id: "b", text: "'~40/month × maybe 15% would book × $4,800 ≈ $29k revenue at risk; the 15% is my guess — what's your gut?'", feedback: "Right. Visible math, labelled guess, and an invitation for Dana to correct it." },
+        { id: "c", text: "'It's costing you a lot, trust me.'", feedback: "No number, no math. Nothing to price against later." },
+      ],
+      answer: "b",
+      takeaway: "Label the guess and ask the owner to correct it.",
+    },
+    qualify: {
+      situation: "You learn Ridgeline's field-service software has a web-lead form and auto-acknowledgement nobody set up. It wouldn't handle emergencies, duplicates, out-of-area, or reminders to estimators.",
+      question: "What do you recommend?",
+      options: [
+        { id: "a", text: "Ignore the built-in feature and pitch a full custom build.", feedback: "Dana will find that feature eventually. Then she'll wonder what else you hid." },
+        { id: "b", text: "Recommend turning on the built-in feature as step one, and scope a small pilot only for routing, exceptions, and reminders.", feedback: "Right. You use what they own and only charge for what genuinely needs building." },
+        { id: "c", text: "Tell Dana the feature solves everything and walk away.", feedback: "It doesn't handle emergencies or reminders, which is where the money leaks." },
+      ],
+      answer: "b",
+      takeaway: "Use what they already own, and sell only the gap.",
+    },
+    discovery: {
+      situation: "Twelve minutes into your discovery call, Dana says: 'Honestly, I think we just need a chatbot on the website.'",
+      question: "What's your best next move?",
+      options: [
+        { id: "a", text: "'Great idea — I can build one for $2,000.'", feedback: "You just sold a solution before confirming the problem. A chatbot doesn't call people back." },
+        { id: "b", text: "'What would the chatbot do that isn't happening now?'", feedback: "Right. You turn her solution into a description of the problem, which you need for scoping." },
+        { id: "c", text: "'Chatbots are bad, you don't want that.'", feedback: "You've made her wrong in her own meeting. Even if you're right, you've lost ground." },
+      ],
+      answer: "b",
+      takeaway: "When a buyer names a solution, ask what problem it solves.",
+    },
+    "scope-price": {
+      situation: "Dana asks you to also 'fix scheduling, the website, and maybe invoicing' in the same project.",
+      question: "How do you scope the pilot?",
+      options: [
+        { id: "a", text: "Say yes to all of it to win the bigger deal.", feedback: "You've created a project with no clear finish line and no clear success metric." },
+        { id: "b", text: "Keep the pilot to quote-request follow-up only, and put the rest on a 'later' list in the proposal.", feedback: "Right. One workflow, one metric, four weeks. Success here earns the next project." },
+        { id: "c", text: "Drop quote follow-up and do invoicing instead because it's easier.", feedback: "Easier for you, but it's not where the cost is." },
+      ],
+      answer: "b",
+      takeaway: "One workflow, one metric. Park the rest on a written 'later' list.",
+    },
+    proposal: {
+      situation: "Dana reads your proposal and asks: 'How will I know if this worked?'",
+      question: "Which proposal line answers her best?",
+      options: [
+        { id: "a", text: "'You'll see improved efficiency and customer satisfaction.'", feedback: "Unmeasurable. She has no way to hold you to it, so she won't trust it." },
+        { id: "b", text: "'Baseline: 31% of web requests get no reply in 48h. Success: 90% get a human reply within 4 business hours for 3 straight weeks, measured from the job software.'", feedback: "Right. Baseline, metric, threshold, timeframe, and data source." },
+        { id: "c", text: "'AI will answer all customer questions automatically.'", feedback: "Violates her no-pretend-bots constraint and isn't a metric." },
+      ],
+      answer: "b",
+      takeaway: "Baseline + metric + threshold + timeframe + data source.",
+    },
+    "workflow-design": {
+      situation: "You're designing the intake step. Requests are free text like 'NO HEAT 2 kids' or 'cheap seo services!!!' or 'mini split for garage'.",
+      question: "Where does AI earn its place?",
+      options: [
+        { id: "a", text: "Use AI for every step, including sending the acknowledgement and assigning estimators.", feedback: "Assignment and acknowledgements are fixed rules. AI there adds cost and unpredictability." },
+        { id: "b", text: "Use a required form dropdown ('Emergency / Repair / Replacement quote') plus zip code rules, and use AI only to classify free-text requests that come by email or marketplace.", feedback: "Right. Structure the input where you control it; use AI only on the messy input you don't control." },
+        { id: "c", text: "No AI anywhere; have Marisol read every request.", feedback: "Possible, but that's the current bottleneck after 4:30pm." },
+      ],
+      answer: "b",
+      takeaway: "Fix the form first. Use AI on the input you can't structure.",
+    },
+    exceptions: {
+      situation: "During testing, a web request says 'water coming through ceiling, also want quote on new water heater'. Your AI classifier labels it 'Replacement quote'.",
+      question: "What's the right design response?",
+      options: [
+        { id: "a", text: "Accept it; the classifier is right most of the time.", feedback: "A missed emergency is the most expensive failure in this workflow. 'Most of the time' isn't good enough here." },
+        { id: "b", text: "Add a keyword rule that runs before AI (water, leak, flood, no heat, gas smell → dispatch), and treat any 'mixed' request as an emergency.", feedback: "Right. High-cost exceptions get a deterministic safety net, and ambiguity defaults to the safe path." },
+        { id: "c", text: "Remove the emergency category entirely.", feedback: "Emergencies would then sit in the quote queue — the worst outcome." },
+      ],
+      answer: "b",
+      takeaway: "Put a rule-based safety net in front of AI for costly exceptions.",
+    },
+    testing: {
+      situation: "You've run 12 synthetic requests through the pilot workflow. 11 routed correctly. The miss was a duplicate (same customer, web + phone).",
+      question: "Are you ready for go-live?",
+      options: [
+        { id: "a", text: "Yes — 92% is great.", feedback: "Your test set has 12 records. One miss is one exception type you haven't handled yet." },
+        { id: "b", text: "Not yet: add a duplicate check (same phone or email within 7 days), add 5 more duplicate test cases, and re-run the full set.", feedback: "Right. Fix the class of failure, add tests for it, and re-run everything." },
+        { id: "c", text: "Go live and let Marisol catch duplicates manually forever.", feedback: "You'd be leaving a known failure as a permanent manual chore." },
+      ],
+      answer: "b",
+      takeaway: "Every miss is a missing test category, not an acceptable error rate.",
+    },
+    onboarding: {
+      situation: "Go-live is next Monday. Marisol is nervous the new system means her job is changing without her input.",
+      question: "What's the best onboarding move?",
+      options: [
+        { id: "a", text: "Send her a PDF manual Sunday night.", feedback: "She'll feel ambushed and the PDF won't get read." },
+        { id: "b", text: "Run a 30-minute walk-through with Marisol before launch, let her process 5 test requests herself, and make her the owner of the rules list.", feedback: "Right. Hands-on practice and real ownership turn a skeptic into the champion." },
+        { id: "c", text: "Have Dana tell her to deal with it.", feedback: "That's how pilots quietly die after you leave." },
+      ],
+      answer: "b",
+      takeaway: "Give the workflow owner hands-on practice and real ownership before launch.",
+    },
+    handoff: {
+      situation: "After 4 weeks: 88% of web requests got a reply within 4 business hours (goal was 90%). Booked jobs from web are up, but it's only 4 weeks of data.",
+      question: "How do you report results?",
+      options: [
+        { id: "a", text: "Round to 90% and call it a success.", feedback: "If Dana checks, you've lost her trust over 2 points." },
+        { id: "b", text: "Report 88% vs. 90% goal vs. 69% baseline, explain the misses (mostly Friday evening), and say booked-job trend is promising but too early to claim.", feedback: "Right. Honest numbers against baseline, a clear explanation, and no over-claiming." },
+        { id: "c", text: "Skip the numbers and show a demo instead.", feedback: "The proposal promised a metric. Report it." },
+      ],
+      answer: "b",
+      takeaway: "Report against the baseline honestly, misses included.",
+    },
+    support: {
+      situation: "Dana asks if she should pay you $800/month 'to keep an eye on it'. Real ongoing work: adding zip codes a few times a year, adjusting estimator rotation, checking the weekly summary.",
+      question: "What should you offer?",
+      options: [
+        { id: "a", text: "Take the $800/month; it's easy money.", feedback: "If there's 1 hour of work a month, she'll notice eventually and resent it." },
+        { id: "b", text: "Offer a small plan (e.g. $250/month) that covers monitoring the weekly report, up to 2 rule changes, and a quarterly check-in — or no retainer plus hourly support.", feedback: "Right. Price the support to the actual recurring work and spell out what's covered." },
+        { id: "c", text: "Refuse all ongoing support.", feedback: "Rules will drift and nobody will maintain them. Offer something proportional." },
+      ],
+      answer: "b",
+      takeaway: "A retainer should match real recurring work, with a written list of what's covered.",
+    },
+  },
+  roleplay: {
+    opening: "Hi — Dana. Marisol said you wanted to talk about our quote requests? I've got about 20 minutes before I'm out to a job site.",
+    pricingOpening: "OK, I read your proposal. $3,500 for four weeks. That's real money for us. Talk me through it.",
+    closeOpening: "Alright, I think I get what you're proposing. What do you need from me?",
+    vague: [
+      "Sorry, I'm not sure what you're asking. Can you be more specific?",
+      "Hmm. That's pretty broad. What exactly do you want to know?",
+      "I mean... sure? What are you getting at?",
+    ],
+    pitchPushback:
+      "Hold on — you haven't even seen how we work yet. I've had three software guys in here this year selling me things. What do you actually know about our problem?",
+    facts: [
+      { id: "process", topic: "How requests flow today", triggers: ["walk me through", "what happens", "process", "how does", "come in", "arrive", "flow", "step"], answer: "Website form goes to the shared Gmail. Marisol copies it into our job software and texts whichever estimator seems free. Phone calls she just writes down. Marketplace leads come in through their app.", shallow: "Yeah, they come in a few ways.", key: true, sampleQuestion: "Walk me through what happens when a quote request comes in." },
+      { id: "volume", topic: "Volume", triggers: ["how many", "volume", "per week", "per month", "a month", "a week", "number of"], answer: "Maybe 120, 130 a month? Most from the website. I've never actually counted.", shallow: "A fair number, yeah.", key: true, sampleQuestion: "Roughly how many quote requests come in a month?" },
+      { id: "owner", topic: "Who owns it", triggers: ["who", "responsible", "owns", "in charge", "handles"], answer: "Marisol, really. She's the office manager. But once she texts the estimator it's on them, and nobody checks.", shallow: "Marisol mostly.", key: true, sampleQuestion: "Who's responsible for making sure each request gets a callback?" },
+      { id: "gap", topic: "The after-hours gap", triggers: ["after hours", "evening", "weekend", "friday", "late", "slow", "delay", "how long", "wait"], answer: "Anything after about 4:30 sits until morning. Friday afternoon ones sit until Monday. I know we lose some of those — people want an answer same day.", shallow: "Sometimes, sure.", key: true, sampleQuestion: "How long do late-day or Friday requests wait for a callback?" },
+      { id: "cost", topic: "Value of a job", triggers: ["worth", "value", "average job", "ticket", "revenue", "how much", "price", "cost you", "lose"], answer: "A replacement job is usually $4,000 to $6,000. Repairs are a few hundred. It's the replacements I care about.", shallow: "It adds up.", key: true, sampleQuestion: "What's a typical replacement job worth to you?" },
+      { id: "close", topic: "Close rate and speed", triggers: ["close rate", "convert", "book", "win", "speed", "faster", "competitor"], answer: "When we get to people same day, we book maybe half of them. When it's two days later, way fewer. I lost a big one last month to a guy who called back in an hour.", shallow: "Faster is better, sure.", sampleQuestion: "How much does callback speed affect whether you win the job?" },
+      { id: "tools", topic: "Current tools", triggers: ["software", "tool", "system", "use for", "crm", "app"], answer: "We pay for a field-service app for jobs and scheduling. Gmail. A texting app. Honestly we use maybe a third of what the job app can do.", shallow: "We have a job app.", sampleQuestion: "What software do you already pay for, and what does it do for you?" },
+      { id: "emergencies", topic: "Emergencies", triggers: ["emergenc", "urgent", "no heat", "leak", "priority", "exception", "weird"], answer: "Emergencies are different — 'no heat', water leaks. Those have to go to dispatch right away. If one of those sits in the quote pile, that's a real problem.", shallow: "Emergencies we handle.", key: true, sampleQuestion: "What requests need different handling — like emergencies?" },
+      { id: "constraint-bots", topic: "Constraint: no fake humans", triggers: ["automat", "auto", "bot", "chatbot", "message", "text them", "reply"], answer: "I don't want robots pretending to be us. If a message is automatic, it should be honest about that. Our customers are older, a lot of them.", shallow: "Depends what it says.", sampleQuestion: "How would you feel about an automatic reply going out?" },
+      { id: "budget", topic: "Budget and decision", triggers: ["budget", "spend", "afford", "decide", "decision", "approve", "sign off"], answer: "I make the call. I don't want another monthly subscription over $150 though. A one-time fee for something that works, I can do.", shallow: "I decide.", key: true, sampleQuestion: "How do you make decisions about spending on something like this?" },
+      { id: "success", topic: "What success looks like", triggers: ["success", "look like", "ideal", "magic wand", "perfect", "goal", "want"], answer: "Every quote request gets a real callback within a few hours. And I stop hearing 'nobody called me' from customers. That would be huge.", shallow: "It'd be nice if it worked.", sampleQuestion: "What would success look like a month after this is fixed?" },
+      { id: "marisol", topic: "Staff concern", triggers: ["marisol", "staff", "team", "estimator", "people", "feel", "worry", "concern"], answer: "Marisol's great but she's stretched. I don't want her thinking I'm replacing her. Estimators hate dashboards — they're in attics all day.", shallow: "The team's fine.", sampleQuestion: "How would Marisol and the estimators feel about a change here?" },
+    ],
+    objections: [
+      { id: "price", text: "$3,500 seems like a lot for what's basically some emails and texts.", goodMoves: [{ label: "Tied price to her cost", triggers: ["7,000", "7000", "28", "margin", "one job", "single job", "pays for", "lost job", "4,800", "replacement"] }, { label: "Lowered risk", triggers: ["pilot", "four weeks", "4 weeks", "acceptance", "if it doesn't", "milestone", "half"] }], satisfied: "OK — if one saved replacement job covers it, and I'm not locked in, that's fair.", unsatisfied: "I still don't see why it costs that much. Can you just do it for $1,500?", coaching: "Anchor the price to one recovered job ($4,800) and the pilot's acceptance test, not to your hours." },
+      { id: "diy", text: "Couldn't Marisol just set up auto-replies in Gmail herself?", goodMoves: [{ label: "Agreed with the true part", triggers: ["could", "yes", "true", "fair", "part of it", "some of"] }, { label: "Named what DIY misses", triggers: ["emergenc", "reminder", "duplicate", "out of area", "estimator", "assign", "track"] }], satisfied: "Right, the emergencies and the reminders are the part I actually worry about.", unsatisfied: "Sounds like Gmail could do most of it then.", coaching: "Concede what DIY can do, then name the exceptions and reminders it can't — that's where the money leaks." },
+      { id: "timing", text: "We're coming into our busy season. Maybe in the spring?", goodMoves: [{ label: "Linked timing to cost", triggers: ["busy", "most requests", "highest", "biggest", "peak", "now is when", "losing more"] }, { label: "Minimized disruption", triggers: ["hour", "minimal", "light", "marisol", "won't", "don't need", "30 minutes", "your time"] }], satisfied: "Huh. Yeah, busy season is exactly when the Friday ones pile up. If it's light on Marisol, OK.", unsatisfied: "I just don't have the bandwidth right now.", coaching: "Busy season is when the leak is biggest. Show how little of their time the pilot takes." },
+      { id: "trust", text: "How do I know this won't break and leave customers hanging?", goodMoves: [{ label: "Fallbacks", triggers: ["fallback", "back up", "backup", "if it fails", "manual", "still go to", "inbox"] }, { label: "Monitoring/testing", triggers: ["test", "monitor", "check", "alert", "weekly", "summary", "report"] }], satisfied: "OK, so worst case it falls back to the inbox like today. I can live with that.", unsatisfied: "That's what the last guy said too.", coaching: "Explain the fallback (everything still lands in the inbox) and how you test with real-looking records before go-live." },
+    ],
+    closeYes: "Alright. Send me the agreement and let's put a kickoff with Marisol on the calendar.",
+    closeMaybe: "Let me think about it. Send me something and I'll get back to you.",
+  },
+};

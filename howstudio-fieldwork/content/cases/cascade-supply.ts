@@ -1,0 +1,276 @@
+import type { BusinessCase } from "@/lib/types";
+
+// SAMPLE CASE — fictional business, synthetic data. Inspired by real-world distributor
+// sample-request work; every company, person and number here is invented.
+export const cascadeSupply: BusinessCase = {
+  id: "cascade-supply",
+  kind: "sample",
+  name: "Cascade Industrial Supply",
+  industry: "Industrial distribution (packaging and specialty materials)",
+  pattern: "incomplete-intake",
+  tagline: "Sample requests arrive missing the details needed to ship them.",
+  business:
+    "A 60-person regional distributor of packaging films, adhesives and specialty materials. Sells to manufacturers through inside sales reps and a small field team. Product samples are a key step before most new accounts place volume orders. About $28M annual revenue.",
+  customers: "Packaging engineers and buyers at small and mid-size manufacturers.",
+  workflowToday:
+    "Sample requests come in through a website form, rep emails, trade-show lead scans, and phone calls. A sample coordinator checks each one for product, size/grade, quantity, ship-to address, and the application (what it's for). Missing details mean emailing the customer or rep back. Complete requests get entered into the ERP as a no-charge order and picked by the warehouse.",
+  observed: [
+    "In a synthetic sample of 50 requests, 23 were missing at least one required detail (grade, quantity, ship-to, or application).",
+    "Average time from request to shipped sample is 6.5 business days; complete requests ship in 2.",
+    "Reps forward customer emails with 'see below' and no product code.",
+  ],
+  unknowns: [
+    "How many samples turn into paying accounts, and how much is a new account worth per year?",
+    "Does a slower sample actually lose deals, or just annoy people?",
+    "Can the website form require fields today, or is it locked by the web vendor?",
+    "Who decides which samples are worth sending (cost control)?",
+  ],
+  buyer: {
+    name: "Priya Natarajan",
+    role: "VP of Sales & Customer Experience",
+    style: "Data-driven, cautious about anything touching the ERP, values her coordinator's judgment.",
+    goals: ["Faster sample turnaround to win more new accounts", "Free the sample coordinator from back-and-forth emails", "Better data on which samples convert"],
+    worries: ["Breaking ERP order entry", "Sending expensive samples to unqualified requests", "Reps resisting a new process"],
+  },
+  workflowOwner: "Luis Moreno, sample coordinator (checks completeness and enters sample orders)",
+  workflowName: "sample request intake",
+  unit: "sample request",
+  volume: "about 220 sample requests a month (told; ~45% web, ~35% rep email, ~15% trade show, ~5% phone)",
+  baseline:
+    "46% of requests arrive incomplete (synthetic sample of 50); median 6.5 business days request-to-ship; complete requests ship in about 2 days.",
+  costOfProblem:
+    "Coordinator time: ~100 incomplete requests/month × 20 minutes of chasing ≈ 33 hours/month × $45 loaded ≈ $1,500/month. Lost conversions: if 10% of samples convert (guess) to accounts worth $18,000/year in gross margin (told, low confidence), and slow turnaround loses 1 in 10 of those (guess), that's 220 × 10% × 10% × $18,000 / 12 ≈ $3,300/month. Total ≈ $4,800/month, with low confidence on the conversion piece.",
+  successMetric: "Share of sample requests that arrive (or are completed) with all required fields within 1 business day, and median request-to-ship time.",
+  tools: ["ERP (orders, customers, inventory)", "Website form (managed by a web vendor)", "Shared sales inbox", "CRM used inconsistently by reps", "Trade-show lead scanner app"],
+  constraints: [
+    "No automated writes into the ERP during the pilot; a human enters orders.",
+    "High-cost samples (over $150 each) need sales manager approval.",
+    "Website changes go through an outside web vendor with a 2-week queue.",
+    "Some customers are under NDA; their application details must stay internal.",
+  ],
+  exceptions: [
+    "Rep forwards a customer thread with no product code ('they want the clear stuff from the show').",
+    "Request for a discontinued grade that has a direct replacement.",
+    "International ship-to address (customs paperwork needed).",
+    "Competitor or student requesting samples with no real application.",
+    "Duplicate: trade-show scan and web form from the same person.",
+    "High-value sample requiring manager approval.",
+  ],
+  workflowExamples: [
+    {
+      title: "Today: a rep-forwarded request",
+      steps: [
+        "Rep forwards: 'Customer from the show wants samples of the clear film, can you send?'",
+        "Luis replies asking which film, gauge, width and quantity. Rep is on the road.",
+        "Three days later the rep replies with a guess. Luis emails the customer directly to confirm ship-to.",
+        "Sample ships on day 7. Customer has already tested a competitor's material.",
+      ],
+    },
+    {
+      title: "Target: after a pilot",
+      steps: [
+        "Web form gets required fields and dropdowns (via the vendor, queued now); meanwhile a hosted intake form link is shared with reps.",
+        "Rep emails and show scans are read by AI to extract product, grade, quantity, ship-to and application, and to map vague descriptions to likely product codes with a confidence score.",
+        "A rule checks completeness; if anything's missing, a templated email asks the customer for exactly the missing fields.",
+        "Complete requests land in Luis's queue as a ready-to-enter summary; high-cost samples route to the sales manager first. Luis enters the ERP order himself.",
+      ],
+    },
+  ],
+  records: {
+    title: "Synthetic sample requests (excerpt)",
+    note: "Fictional companies and products. Required fields: product/grade, quantity, ship-to, application.",
+    columns: ["ID", "Channel", "Raw request (abridged)", "Missing", "Days to ship", "Notes"],
+    rows: [
+      ["S-2201", "Web", "PE shrink film 75ga, 18in, 2 rolls, for bottle bundling", "—", "2", "Complete"],
+      ["S-2202", "Rep email", "'see below' + customer thread about 'clear stuff from the show'", "Grade, qty, ship-to", "7", "Vague product"],
+      ["S-2203", "Trade show", "Scan: J. Ortiz, Bayline Foods, 'adhesive samples'", "Product, qty, application", "9", "Show lead"],
+      ["S-2204", "Web", "Hot-melt adhesive HM-220, 5 lb, ship to Monterrey MX", "—", "8", "International / customs"],
+      ["S-2205", "Phone", "Customer wants 'the old 60 gauge' (discontinued)", "Replacement grade", "5", "Discontinued → replacement"],
+      ["S-2206", "Web", "Student project, need any film", "Real application", "—", "Not qualified"],
+      ["S-2207", "Rep email", "Barrier film BF-9, 10 sheets, for medical pouches (NDA)", "Ship-to", "4", "NDA customer"],
+      ["S-2208", "Web", "Same person as S-2203, now via web form", "—", "—", "Duplicate"],
+      ["S-2209", "Web", "Specialty foil laminate, 25 sheets ($210 value)", "—", "6", "Needs manager approval"],
+      ["S-2210", "Rep email", "Stretch wrap 80ga machine grade, 1 roll, Dayton OH, pallet trial", "—", "2", "Complete"],
+    ],
+  },
+  pricing: {
+    monthlyValue: "$4,000/month (coordinator time is solid; conversion gain is low confidence)",
+    deliveryHours: "about 40 hours over 5 weeks (intake form, AI extraction, completeness rules, templated follow-ups, approval routing, testing, training)",
+    toolCosts: "$50–$100/month automation platform + hosted form; AI extraction ~$20–$40/month at this volume",
+    supportBurden: "Medium: product catalog changes, new grades, discontinued-item mappings; ~2–4 hours/month",
+    pilotPrice: "$6,000 fixed fee for a 5-week pilot (rep email + trade-show channels first)",
+  },
+  aiFit:
+    "AI earns its place extracting structured fields from messy rep emails and trade-show notes, and suggesting likely product codes from vague descriptions ('the clear stuff') with a confidence score for Luis to confirm. Completeness checks, follow-up emails, approval routing and duplicate detection are rules.",
+  simplerFix:
+    "Make product, quantity, ship-to and application required on the web form (via the vendor), and give reps a short hosted sample-request form instead of forwarding emails. That alone may fix most web and rep requests.",
+  assumptions: [
+    { text: "About 10% of samples convert to paying accounts.", confidence: "low" },
+    { text: "A new account is worth ~$18,000/year in gross margin.", confidence: "low" },
+    { text: "Reps will use a hosted form if it's faster than email.", confidence: "medium" },
+    { text: "AI can map vague product descriptions to codes reliably enough for a human to confirm.", confidence: "medium" },
+  ],
+  scenarios: {
+    "spot-problem": {
+      situation: "Priya mentions: 'Our catalog PDF is outdated', 'Freight costs are killing us', and 'Luis spends half his day chasing missing info on sample requests.'",
+      question: "Which is the opportunity?",
+      options: [
+        { id: "a", text: "Updating the catalog PDF.", feedback: "Content work, not a repeating workflow problem." },
+        { id: "b", text: "Sample requests missing required info.", feedback: "Right. It repeats daily, it's visible in the inbox, and Luis owns it." },
+        { id: "c", text: "Freight costs.", feedback: "A pricing and logistics problem, not a workflow you can fix in weeks." },
+      ],
+      answer: "b",
+      takeaway: "Incomplete intake leaves a trail of back-and-forth emails. Follow it.",
+    },
+    "size-cost": {
+      situation: "Coordinator time is easy to estimate. Conversion value is a guess, and Priya has no data on how many samples become accounts.",
+      question: "How do you present the cost?",
+      options: [
+        { id: "a", text: "Lead with the big conversion number.", feedback: "It's your least certain number. Priya is data-driven and will poke holes." },
+        { id: "b", text: "Lead with coordinator time (~$1,500/mo, medium confidence), then show the conversion upside separately as low confidence.", feedback: "Right. Solid number first, speculative upside clearly labelled." },
+        { id: "c", text: "Don't estimate — she'll know the value.", feedback: "Then you have nothing to price against." },
+      ],
+      answer: "b",
+      takeaway: "Lead with the solid number; label the speculative upside.",
+    },
+    qualify: {
+      situation: "The web form could require fields, but the vendor has a 2-week queue. Rep emails and trade-show scans (~50% of volume) can't be fixed with a form alone.",
+      question: "Your recommendation?",
+      options: [
+        { id: "a", text: "Wait for the web vendor and do nothing else.", feedback: "Fixes the web half only, two weeks from now." },
+        { id: "b", text: "Queue the web form fix now (simple), and pilot AI extraction + completeness rules on rep email and trade-show requests.", feedback: "Right. Cheap fix where it works; build only where the input is messy." },
+        { id: "c", text: "Rebuild their whole website.", feedback: "Way out of scope and doesn't touch rep emails." },
+      ],
+      answer: "b",
+      takeaway: "Split the problem by channel: form fixes where you control input, AI where you don't.",
+    },
+    discovery: {
+      situation: "Priya says: 'Can't we just have AI enter the orders in the ERP?'",
+      question: "Best response?",
+      options: [
+        { id: "a", text: "'Sure, I'll connect it to the ERP.'", feedback: "ERP writes are high risk; she's already said she's cautious there." },
+        { id: "b", text: "'What would that save you compared to Luis entering a complete request?'", feedback: "Right. You'll likely learn entry is quick — the chasing is the real cost." },
+        { id: "c", text: "'ERPs are too complicated.'", feedback: "Dismissive and teaches you nothing." },
+      ],
+      answer: "b",
+      takeaway: "Find where the time actually goes before touching core systems.",
+    },
+    "scope-price": {
+      situation: "Priya asks if the pilot can include all four channels plus automated ERP entry.",
+      question: "How do you scope it?",
+      options: [
+        { id: "a", text: "All channels plus ERP entry.", feedback: "ERP writes are a stated constraint and add major risk." },
+        { id: "b", text: "Rep email and trade-show channels, AI extraction and follow-up; Luis still enters ERP orders. Web form fix queued separately.", feedback: "Right. Highest-pain channels, no ERP risk." },
+        { id: "c", text: "Phone requests only.", feedback: "5% of volume — too small to matter." },
+      ],
+      answer: "b",
+      takeaway: "Pick the highest-pain channels and keep core systems human-operated in a pilot.",
+    },
+    proposal: {
+      situation: "Priya asks how you'll prove it worked, given conversion data takes months.",
+      question: "Best answer?",
+      options: [
+        { id: "a", text: "'We'll measure revenue growth.'", feedback: "Too slow and too many other factors." },
+        { id: "b", text: "'Leading metric: % of requests complete within 1 business day (baseline 54%) and median days to ship (baseline 6.5). Conversion tracked as a 90-day follow-up.'", feedback: "Right. Fast, measurable leading metrics now; the lagging one later." },
+        { id: "c", text: "'Luis will feel less stressed.'", feedback: "Real, but not measurable." },
+      ],
+      answer: "b",
+      takeaway: "When the money metric is slow, prove a leading metric now and track the lagging one later.",
+    },
+    "workflow-design": {
+      situation: "Rep emails say things like 'the clear stuff from the show, 2 rolls, ship to their Dayton plant'.",
+      question: "Where does AI belong?",
+      options: [
+        { id: "a", text: "AI extracts fields and suggests a product code with a confidence score; Luis confirms before ERP entry.", feedback: "Right. AI handles messy language; a human confirms anything that becomes an order." },
+        { id: "b", text: "AI picks the product and creates the ERP order directly.", feedback: "Violates the no-ERP-writes constraint and risks shipping the wrong material." },
+        { id: "c", text: "Ask reps to stop writing informally.", feedback: "They won't. Design for how people actually behave." },
+      ],
+      answer: "a",
+      takeaway: "AI suggests, a human confirms anything that becomes an order.",
+    },
+    exceptions: {
+      situation: "A request for a $210 foil laminate sample arrives complete. The AI extraction is perfect.",
+      question: "What should happen?",
+      options: [
+        { id: "a", text: "Send it straight to Luis to enter.", feedback: "Skips the manager approval rule for samples over $150." },
+        { id: "b", text: "Route to the sales manager for approval first; then to Luis.", feedback: "Right. Business rules apply even when the AI is right." },
+        { id: "c", text: "Reject all expensive samples automatically.", feedback: "Could lose a big account; the rule is approval, not rejection." },
+      ],
+      answer: "b",
+      takeaway: "Business rules (approvals, limits) run regardless of AI accuracy.",
+    },
+    testing: {
+      situation: "Your extraction passes on 8 clean emails. You haven't tested discontinued grades, NDA customers, or international addresses.",
+      question: "Next step?",
+      options: [
+        { id: "a", text: "Go live — the clean ones work.", feedback: "Exceptions are where Luis currently spends his time." },
+        { id: "b", text: "Add test cases for each exception in the synthetic records and re-run everything.", feedback: "Right. Test the exception list before go-live." },
+        { id: "c", text: "Exclude exceptions from the pilot entirely.", feedback: "Then the pilot doesn't reflect real work." },
+      ],
+      answer: "b",
+      takeaway: "Your exception list is your test plan.",
+    },
+    onboarding: {
+      situation: "Reps are skeptical of 'another form'.",
+      question: "How do you onboard them?",
+      options: [
+        { id: "a", text: "Mandate the form and track compliance.", feedback: "Reps on the road will keep forwarding emails anyway." },
+        { id: "b", text: "Keep 'just forward the email' working (AI extracts it), offer the form as the faster option, and show reps how their customers get samples sooner.", feedback: "Right. Don't break their habit; make the better path faster." },
+        { id: "c", text: "Have Priya send a stern email.", feedback: "Compliance by decree fades fast." },
+      ],
+      answer: "b",
+      takeaway: "Support the existing habit; make the better path faster, not mandatory.",
+    },
+    handoff: {
+      situation: "After 5 weeks: complete-within-1-day rose from 54% to 83% on pilot channels; median days to ship fell from 6.5 to 3.5. Conversion data isn't in yet.",
+      question: "How do you report?",
+      options: [
+        { id: "a", text: "Claim a revenue increase.", feedback: "You don't have conversion data yet." },
+        { id: "b", text: "Report both leading metrics vs. baseline, explain the remaining 17% (mostly vague show leads), and schedule the 90-day conversion check.", feedback: "Right. Honest leading results, clear next measurement." },
+        { id: "c", text: "Report only the best week.", feedback: "Cherry-picking destroys trust once noticed." },
+      ],
+      answer: "b",
+      takeaway: "Report leading metrics honestly and schedule the lagging check.",
+    },
+    support: {
+      situation: "Products change monthly (new grades, discontinued items). The AI's product-code suggestions rely on an up-to-date mapping.",
+      question: "Support offer?",
+      options: [
+        { id: "a", text: "No support; Luis can manage it.", feedback: "Possible if trained, but catalog drift is real recurring work." },
+        { id: "b", text: "A monthly plan covering catalog mapping updates, monitoring extraction accuracy, and up to 2 rule changes — or train Luis to own the mapping and offer hourly backup.", feedback: "Right. Either is fair; both name the recurring work explicitly." },
+        { id: "c", text: "A large retainer 'for AI maintenance'.", feedback: "Vague scope; she'll question it in a quarter." },
+      ],
+      answer: "b",
+      takeaway: "Catalog drift is legitimate recurring work — or a skill to hand off.",
+    },
+  },
+  roleplay: {
+    opening: "Hi, Priya Natarajan. I understand you wanted to talk about how we handle sample requests? I have half an hour.",
+    pricingOpening: "I've reviewed the proposal. $6,000 for five weeks. I need to justify that to our CFO. Walk me through it.",
+    closeOpening: "This looks reasonable. What would you need from us to get started?",
+    vague: ["Can you be more specific?", "I'm not sure I follow — what exactly do you want to know?", "That's a broad question. Narrow it down for me?"],
+    pitchPushback: "Before we talk solutions — I'd like to know you understand our process. We've had integrators break our ERP before.",
+    facts: [
+      { id: "process", topic: "How requests arrive", triggers: ["walk me through", "what happens", "process", "how does", "come in", "flow", "step", "channel"], answer: "Web form, reps forwarding emails, trade-show scans, the occasional phone call. Luis checks each for product, grade, quantity, ship-to and what it's for, then enters a no-charge order in the ERP.", shallow: "They come in several ways.", key: true, sampleQuestion: "Walk me through how a sample request gets from the customer to the warehouse." },
+      { id: "volume", topic: "Volume", triggers: ["how many", "volume", "per month", "a month", "per week"], answer: "Roughly 220 a month. Spikes after trade shows.", shallow: "A lot, especially after shows.", key: true, sampleQuestion: "How many sample requests come in a month?" },
+      { id: "incomplete", topic: "Incomplete rate", triggers: ["missing", "incomplete", "info", "details", "chase", "back and forth"], answer: "Luis would say almost half are missing something. Rep emails are the worst — 'see below' with no product code.", shallow: "Some are incomplete.", key: true, sampleQuestion: "How often does a request arrive missing something you need?" },
+      { id: "owner", topic: "Owner", triggers: ["who", "responsible", "owns", "handles", "in charge"], answer: "Luis Moreno, our sample coordinator. He's very good — I don't want this to feel like I'm replacing him.", shallow: "Luis.", key: true, sampleQuestion: "Who owns getting each sample request out the door?" },
+      { id: "speed", topic: "Turnaround and deals", triggers: ["how long", "speed", "days", "turnaround", "slow", "fast", "lose", "competitor"], answer: "Complete ones ship in two days. The messy ones take a week or more. I know we've lost trials to competitors who got samples there first, but I don't have numbers.", shallow: "It varies.", key: true, sampleQuestion: "How long does a sample take to ship, and does speed affect whether you win the account?" },
+      { id: "value", topic: "Account value", triggers: ["worth", "value", "account", "revenue", "margin", "convert", "conversion"], answer: "A new manufacturing account might be worth fifteen to twenty thousand a year in margin. How many samples convert? Honestly, we don't track it well. Maybe one in ten.", shallow: "New accounts are valuable.", key: true, sampleQuestion: "What's a new account worth, and how many samples turn into accounts?" },
+      { id: "erp", topic: "ERP constraint", triggers: ["erp", "system", "order entry", "integrat", "automat"], answer: "I'm not comfortable with anything writing into the ERP automatically. Luis enters orders. That's a hard line for now.", shallow: "We have an ERP.", key: true, sampleQuestion: "How do you feel about automation touching your ERP?" },
+      { id: "website", topic: "Website constraint", triggers: ["website", "web form", "form", "vendor"], answer: "Our web vendor controls the form. Changes take a couple weeks in their queue.", shallow: "We have a web form.", sampleQuestion: "What happens when you need the website form changed?" },
+      { id: "approval", topic: "Cost control", triggers: ["expensive", "cost control", "approval", "qualif", "who gets", "waste", "worth sending", "decide who"], answer: "Anything over $150 a sample needs a sales manager's OK. And we get students and competitors fishing for samples.", shallow: "We watch costs.", sampleQuestion: "How do you decide who's worth sending a sample to?" },
+      { id: "reps", topic: "Rep behavior", triggers: ["rep", "sales team", "field", "adopt", "habit"], answer: "Reps are on the road. They'll forward an email from their phone. They will not fill out a long form.", shallow: "Reps are busy.", sampleQuestion: "How would your reps react to a new way of submitting requests?" },
+      { id: "decision", topic: "Decision process", triggers: ["decide", "decision", "budget", "approve", "cfo", "sign"], answer: "I own the budget up to about ten thousand, but our CFO will want to see the reasoning.", shallow: "I'd need to justify it.", key: true, sampleQuestion: "How are spending decisions like this made, and who signs off?" },
+      { id: "nda", topic: "NDA customers", triggers: ["nda", "confidential", "privacy", "sensitive", "medical"], answer: "Some customers are under NDA — medical packaging, mostly. Their application details stay internal.", shallow: "Some data is sensitive.", sampleQuestion: "What customer information is sensitive or under NDA?" },
+    ],
+    objections: [
+      { id: "price", text: "$6,000 for a pilot? The CFO will ask why we don't just hire a part-time assistant.", goodMoves: [{ label: "Compared to the alternative", triggers: ["assistant", "hire", "salary", "part-time", "per month", "ongoing"] }, { label: "Tied to time and speed", triggers: ["33 hours", "hours", "days", "6.5", "turnaround", "conversion", "accounts"] }], satisfied: "A part-time hire costs that in two months and still does the chasing by hand. I can make that case.", unsatisfied: "I'm not sure the CFO will see the difference.", coaching: "Compare to the real alternative (a part-time hire costs more per year) and anchor to coordinator hours and turnaround." },
+      { id: "erp", text: "I'm worried this touches our ERP.", goodMoves: [{ label: "No ERP writes", triggers: ["no erp", "won't touch", "doesn't touch", "luis enters", "human enters", "read only", "no writes"] }, { label: "Fallback", triggers: ["fallback", "inbox", "same as today", "manual"] }], satisfied: "So Luis still enters every order, and it falls back to the inbox if anything breaks. Good.", unsatisfied: "I'd need more assurance than that.", coaching: "Say plainly: no ERP writes in the pilot. Luis enters orders. Everything falls back to the inbox." },
+      { id: "accuracy", text: "What if the AI picks the wrong product?", goodMoves: [{ label: "Human confirms", triggers: ["luis confirms", "confirm", "review", "human", "suggest"] }, { label: "Confidence and testing", triggers: ["confidence", "test", "accuracy", "measure", "low confidence"] }], satisfied: "It suggests, Luis confirms, and you measure accuracy. That's sensible.", unsatisfied: "Sending the wrong material would be embarrassing.", coaching: "AI only suggests codes with a confidence score; Luis confirms; you track accuracy weekly." },
+      { id: "reps", text: "My reps won't change how they work.", goodMoves: [{ label: "Keep their habit", triggers: ["forward", "email", "keep", "same", "don't have to"] }, { label: "Faster for them", triggers: ["faster", "sooner", "customers get", "less back and forth", "fewer emails"] }], satisfied: "If they can keep forwarding and get fewer follow-up emails, they'll be fine.", unsatisfied: "Reps hate change.", coaching: "Reps keep forwarding emails; the system extracts. They get fewer follow-ups, customers get samples sooner." },
+    ],
+    closeYes: "Alright. Send me the agreement and a one-paragraph summary I can forward to the CFO. Let's set a kickoff with Luis.",
+    closeMaybe: "Let me run it by finance. Send the proposal over.",
+  },
+};
