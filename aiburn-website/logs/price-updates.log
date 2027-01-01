@@ -8277,3 +8277,22 @@
 [2026-12-31T04:50:35.718Z] SUCCESS: Price data validation passed {"models":9}
 [2026-12-31T04:50:35.719Z] SUCCESS: Price data saved {"file":"/home/runner/work/aiburn-calculator/aiburn-calculator/aiburn-website/public/data/prices.json"}
 [2026-12-31T04:50:35.719Z] SUCCESS: Price update completed successfully {"duration":"8ms","models":9,"timestamp":"2026-12-31T04:50:35.718Z"}
+[2027-01-01T05:07:33.084Z] INFO: Starting price update process
+[2027-01-01T05:07:33.086Z] INFO: Building price data from sources
+[2027-01-01T05:07:33.087Z] INFO: Processing OpenAI prices {"provider":"openai"}
+[2027-01-01T05:07:33.087Z] INFO: Updated GPT-4 {"provider":"openai","input":30,"output":60}
+[2027-01-01T05:07:33.087Z] INFO: Updated GPT-4 Turbo {"provider":"openai","input":10,"output":30}
+[2027-01-01T05:07:33.087Z] INFO: Updated GPT-4o {"provider":"openai","input":2.5,"output":10}
+[2027-01-01T05:07:33.087Z] INFO: Updated GPT-3.5 Turbo {"provider":"openai","input":0.5,"output":1.5}
+[2027-01-01T05:07:33.087Z] INFO: Processing Anthropic prices {"provider":"anthropic"}
+[2027-01-01T05:07:33.087Z] INFO: Updated Claude 3 Opus {"provider":"anthropic","input":15,"output":75}
+[2027-01-01T05:07:33.088Z] INFO: Updated Claude 3.5 Sonnet {"provider":"anthropic","input":3,"output":15}
+[2027-01-01T05:07:33.088Z] INFO: Updated Claude 3 Haiku {"provider":"anthropic","input":0.25,"output":1.25}
+[2027-01-01T05:07:33.088Z] INFO: Processing Groq prices {"provider":"groq"}
+[2027-01-01T05:07:33.088Z] INFO: Updated Llama 3.1 70B {"provider":"groq","input":0.05,"output":0.08}
+[2027-01-01T05:07:33.088Z] INFO: Processing DeepSeek prices {"provider":"deepseek"}
+[2027-01-01T05:07:33.088Z] INFO: Updated DeepSeek Chat {"provider":"deepseek","input":0.14,"output":0.28}
+[2027-01-01T05:07:33.089Z] INFO: Validating price data
+[2027-01-01T05:07:33.089Z] SUCCESS: Price data validation passed {"models":9}
+[2027-01-01T05:07:33.089Z] SUCCESS: Price data saved {"file":"/home/runner/work/aiburn-calculator/aiburn-calculator/aiburn-website/public/data/prices.json"}
+[2027-01-01T05:07:33.089Z] SUCCESS: Price update completed successfully {"duration":"5ms","models":9,"timestamp":"2027-01-01T05:07:33.089Z"}
